@@ -209,7 +209,7 @@ export class MultilayerIjump extends GeneralizedAstarAutorouter {
       current.g +
       manDist(current, neighbor) * (current.travelMarginCostFactor ?? 1) +
       (neighbor.enterMarginCost ?? 0)
-    if (neighbor.l ?? -1 !== current.l ?? -1) {
+    if ((neighbor.l ?? -1) !== (current.l ?? -1)) {
       cost += this.VIA_COST
     }
     return cost
